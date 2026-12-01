@@ -4,4 +4,4 @@
 
 # Cloudflare accounts
 
-- Two Cloudflare MCP servers point at different accounts: `cloudflare-work` (Rivers Church) and `cloudflare-personal`. Under `~/dev/riverschurch` use `cloudflare-work`; everywhere else use `cloudflare-personal`. If the right account is unclear, ask before calling either.
+- Use the `cf` CLI (not an MCP server) for Cloudflare. The account comes from a `cf auth` profile bound to the directory (`cf auth activate`): `riverschurch` under `~/dev/riverschurch`, `17xande` (personal) everywhere else under `~/dev`. Never set `CLOUDFLARE_API_TOKEN` globally: it overrides every profile. Check `cf auth whoami` before any change, and ask if the account is unclear.
