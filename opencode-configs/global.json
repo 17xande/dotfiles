@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "theme": "system",
+  "autoupdate": false,
+  "skills": ["~/dev/dotfiles/skill-packs/desktop"],
+  "permission": {
+    "skill": {
+      "built-in-browser": "deny",
+      "chrome-browser": "deny",
+      "computer-use": "deny",
+      "google-workspace": "deny",
+      "docs": "deny",
+      "morning": "deny",
+      "import-memory": "deny"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # My Dotfiles
 
 Two stow packages, plus personal plugins. Preview with `stow -nvt ~ claude agents`;
-drop the `-n` to apply.
+drop the `-n` to apply. See [Setting up a new machine](#setting-up-a-new-machine).
 
 ## claude
 
@@ -46,7 +46,10 @@ directory, so a pack listed in `~/dev/opencode.json` applies to every repo below
 | desktop (omarchy, omarchy-contribute, omarchy-diagnose-crash, superwhisper) | `~/.config/opencode/opencode.json` (the global config; `~/.config/opencode.json` is not read) |
 | desktop-make (omarchy-make-*, omarchy-plugin-dev) | `~/dev/dotfiles/opencode.json` |
 
-Those `opencode.json` files (other than this repo's) are not tracked: their folders are not repos.
+The `opencode.json` files are tracked in `opencode-configs/` (`global.json`, `dev.json`, `riverschurch.json`);
+`install.sh` symlinks them into place. The pack folders link into repos that `skill-sources.sh` clones
+(`~/dev/tools/{cloudflare-skills,basecamp-cli,swamp}` and the private `~/.swamp/workspaces/claude-skills`, which is
+`17xande/swamp-web-factory`). Basecamp and swamp skills are linked via `~/.local/share/agent-skills/`.
 Tool-installed skill folders (basecamp, swamp) were moved to `~/.local/share/agent-skills/`, and so were
 two stale copies of the Claude app's synced skills that sat in `~/.agents/skills/synced`
 (`~/.local/share/agent-skills/synced/`; they made `pi` print collision warnings). OpenCode also reads the app's
@@ -58,6 +61,29 @@ app syncs.
 `~/.agents/skills/omarchy*` and `~/.claude/skills/omarchy*` are empty placeholder folders: they
 stop Omarchy migrations (`omarchy-agent-skills-link`) from linking its skills back in globally.
 Claude Code does not read the `skills` config key, so it sees only the global skills.
+
+## Setting up a new machine
+
+1. Clone to `~/dev/dotfiles` (the `alex-local` marketplace path is absolute) and install `stow`, `mise`, `gh`.
+2. `./install.sh`: stows `claude` and `agents`, links the Codex/OpenCode instructions, the OpenCode plugin and the
+   `opencode-configs/*.json` files. It refuses to overwrite a real file: move the old one aside and re-run.
+   Stow also stops on files from the previous layout (for example an old `~/.claude/hooks/plan-file-allow.sh`
+   symlink): delete those and re-run.
+3. `./skill-sources.sh`: clones the skill sources the packs link into (the last one is private and needs GitHub SSH).
+4. Placeholder folders so Omarchy migrations do not link its skills back in globally:
+   `mkdir -p ~/.agents/skills/{omarchy,omarchy-contribute,omarchy-diagnose-crash,omarchy-make-app,omarchy-make-game,omarchy-make-plugin,omarchy-make-theme,omarchy-plugin-dev}`
+   and the same under `~/.claude/skills/`.
+5. Cloudflare: `mise use -g npm:cf`, then one auth profile per account, bound to a directory tree:
+
+   ```sh
+   cf auth create riverschurch && cf auth activate riverschurch ~/dev/riverschurch
+   cf auth create 17xande      && cf auth activate 17xande ~/dev
+   cf auth whoami   # run it in each tree to check
+   ```
+
+   The nearest bound parent wins. Never set `CLOUDFLARE_API_TOKEN` globally: it overrides every profile.
+   There are no Cloudflare MCP servers; agents use `cf` (and the `cloudflare` skill pack).
+6. Secrets stay out of this repo: put a project's tokens in its git-ignored `.env`.
 
 ## claude-plugins
 

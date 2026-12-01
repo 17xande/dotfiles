@@ -19,3 +19,17 @@ if [[ -e "$plugin" && ! -L "$plugin" ]]; then
   exit 1
 fi
 ln -sfn "$PWD/opencode-plugins/restart-claude-agent" "$plugin"
+
+# OpenCode skill packs are turned on per directory tree by these configs (see README).
+# Existing real files are never overwritten; move them aside first.
+link_config() { # <repo file> <target>
+  mkdir -p "$(dirname "$2")"
+  if [[ -e $2 && ! -L $2 ]]; then
+    echo "Move $2 aside before installing its dotfiles symlink." >&2
+    return 1
+  fi
+  ln -sfn "$PWD/opencode-configs/$1" "$2"
+}
+link_config global.json ~/.config/opencode/opencode.json
+link_config dev.json ~/dev/opencode.json
+link_config riverschurch.json ~/dev/riverschurch/opencode.json
