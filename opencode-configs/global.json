@@ -159,15 +159,6 @@
   },
   "mcp": {
     "servers": {
-      "cloudflare-work": {
-        "type": "remote",
-        "url": "https://mcp.cloudflare.com/mcp"
-      },
-      "cloudflare-personal": {
-        "type": "remote",
-        "url": "https://mcp.cloudflare.com/mcp",
-        "disabled": true
-      },
       "planning-center": {
         "type": "remote",
         "url": "https://mcp.planningcenteronline.com/mcp",

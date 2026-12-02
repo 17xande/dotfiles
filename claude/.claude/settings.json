@@ -29,7 +29,15 @@
       "Bash(sudo *)"
     ]
   },
-  "model": "opus",
+  "model": "sonnet",
+  "deniedMcpServers": [
+    {
+      "serverUrl": "https://*mcp.googleapis.com/*"
+    },
+    {
+      "serverName": "claude.ai Webflow"
+    }
+  ],
   "hooks": {
     "PreToolUse": [
       {
@@ -53,6 +61,15 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
       }
     ]
   },
@@ -63,13 +80,20 @@
     "swift-lsp@claude-plugins-official": true,
     "chrome-devtools-mcp@claude-plugins-official": false,
     "deno-lsp@alex-local": true,
-    "frontend-design@claude-plugins-official": true
+    "frontend-design@claude-plugins-official": true,
+    "basecamp-cli@37signals": true
   },
   "extraKnownMarketplaces": {
     "alex-local": {
       "source": {
         "source": "directory",
         "path": "/home/alex/dev/dotfiles/claude-plugins"
+      }
+    },
+    "37signals": {
+      "source": {
+        "source": "github",
+        "repo": "basecamp/claude-plugins"
       }
     }
   },
@@ -108,13 +132,5 @@
       "**Trusted repo**: the git repository at /home/alex/dev (its working directory) — it currently has no configured remotes, so there is no remote scope to trust beyond the local checkout itself",
       "**Org-specific CLIs**: None configured — frequently used but generic/personal tools observed (omarchy, pacman, steam, xdg-mime, hyprctl, supergfxctl, coredumpctl, nstat) do not indicate an organization"
     ]
-  },
-  "deniedMcpServers": [
-    {
-      "serverUrl": "https://*mcp.googleapis.com/*"
-    },
-    {
-      "serverName": "claude.ai Webflow"
-    }
-  ]
+  }
 }
