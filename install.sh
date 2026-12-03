@@ -30,6 +30,9 @@ link_config() { # <repo file> <target>
   fi
   ln -sfn "$PWD/opencode-configs/$1" "$2"
 }
+# global.json is tracked, so it must stay machine-independent. Machine-local settings (local
+# model servers etc.) belong in an untracked ~/.config/opencode/opencode.jsonc, which OpenCode
+# merges with it; see opencode-configs/local.example.jsonc and the README.
 link_config global.json ~/.config/opencode/opencode.json
 link_config dev.json ~/dev/opencode.json
 link_config riverschurch.json ~/dev/riverschurch/opencode.json

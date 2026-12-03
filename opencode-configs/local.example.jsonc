@@ -1,0 +1,27 @@
+// Example of a machine-local OpenCode config. NOT linked or installed by install.sh.
+//
+// Copy to ~/.config/opencode/opencode.jsonc (a real file, never tracked) for anything that
+// only makes sense on one machine: local model servers, hardware-specific limits, per-machine
+// paths. OpenCode merges it with the tracked ~/.config/opencode/opencode.json (global.json).
+// Keep secrets out of the file itself: read them with {file:...} or {env:...}.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "omarchy-local-9b": {
+      "name": "Omarchy Local (Huihui 9B)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:11442/v1",
+        "apiKey": "{file:~/.config/omarchy/agent-local/key}"
+      },
+      "models": {
+        "huihui-qwen3.5-9b-abliterated-llamacpp-cuda-x86": {
+          "name": "Huihui Qwen3.5 9B abliterated (local, RTX 3060)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 32768, "output": 8192 }
+        }
+      }
+    }
+  }
+}

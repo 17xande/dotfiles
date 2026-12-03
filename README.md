@@ -62,13 +62,30 @@ app syncs.
 stop Omarchy migrations (`omarchy-agent-skills-link`) from linking its skills back in globally.
 Claude Code does not read the `skills` config key, so it sees only the global skills.
 
+## Machine-local OpenCode config
+
+`~/.config/opencode/opencode.json` is a symlink to `opencode-configs/global.json`, so anything written
+to it lands in this repo. Settings that only make sense on one machine (local model servers such as
+the llama.cpp providers, hardware-specific limits, per-machine paths) go in a second, untracked file
+next to it instead: `~/.config/opencode/opencode.jsonc`. OpenCode loads both and merges them
+(checked on 2.4.4: a provider defined only in the `.jsonc` shows up in `opencode models` while
+`global.json` is clean). The OpenCode docs describe `opencode.json(c)` discovery and merging but not
+this exact pairing, so re-check it after a major upgrade.
+
+- Never symlink or commit `opencode.jsonc`. `opencode-configs/local.example.jsonc` shows the shape.
+- Which file wins when both define the same key is untested, so don't duplicate keys.
+- Secrets stay out of the file too: use `{file:...}` or `{env:...}`.
+- Not machine-local, so they stay in `global.json`: shared providers, `skills`, `permissions`, `mcp`, `lsp`.
+
 ## Setting up a new machine
 
 1. Clone to `~/dev/dotfiles` (the `alex-local` marketplace path is absolute) and install `stow`, `mise`, `gh`.
 2. `./install.sh`: stows `claude` and `agents`, links the Codex/OpenCode instructions, the OpenCode plugin and the
    `opencode-configs/*.json` files. It refuses to overwrite a real file: move the old one aside and re-run.
    Stow also stops on files from the previous layout (for example an old `~/.claude/hooks/plan-file-allow.sh`
-   symlink): delete those and re-run.
+   symlink): delete those and re-run. Machine-local OpenCode settings go in an untracked
+   `~/.config/opencode/opencode.jsonc` (see [Machine-local OpenCode config](#machine-local-opencode-config));
+   `install.sh` never creates it.
 3. `./skill-sources.sh`: clones the skill sources the packs link into (the last one is private and needs GitHub SSH).
 4. Placeholder folders so Omarchy migrations do not link its skills back in globally:
    `mkdir -p ~/.agents/skills/{omarchy,omarchy-contribute,omarchy-diagnose-crash,omarchy-make-app,omarchy-make-game,omarchy-make-plugin,omarchy-make-theme,omarchy-plugin-dev}`
