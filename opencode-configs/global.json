@@ -81,65 +81,10 @@
         }
       }
     },
-    "omarchy-local": {
-      "name": "Omarchy Local",
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "http://127.0.0.1:11435/v1",
-        "apiKey": "{file:~/.config/omarchy/agent-local/key}"
-      },
-      "models": {
-        "qwen3-coder-30b-a3b-llamacpp-cuda-x86": {
-          "name": "Qwen3 Coder 30B-A3B (local, RTX 3060)",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 65536,
-            "output": 8192
-          }
-        }
-      }
-    },
     "ollama": {
       "models": {
         "qwen3-coder:30b": {
           "disabled": true
-        }
-      }
-    },
-    "omarchy-local-gpt-oss": {
-      "name": "Omarchy Local (gpt-oss)",
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "http://127.0.0.1:11436/v1",
-        "apiKey": "{file:~/.config/omarchy/agent-local/key}"
-      },
-      "models": {
-        "gpt-oss-20b-llamacpp-cuda-x86": {
-          "name": "gpt-oss 20B (local, RTX 3060)",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "compatibility": {
-            "reasoningField": "reasoning_content"
-          },
-          "limit": {
-            "context": 65536,
-            "output": 8192
-          }
         }
       }
     }
